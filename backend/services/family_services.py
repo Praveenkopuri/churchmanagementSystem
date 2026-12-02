@@ -38,14 +38,16 @@ def get_family_by_id(family_id):
     family = cursor.fetchone()
     conn.close()
     return family
-def update_family_address(family_id, new_address):
+def update_family_address(family_id,new_address):
     conn = get_connection()
     cursor = conn.cursor()
+    cursor.execute("""update families set address = ? where family_id = ?""",(new_address,family_id))
+    conn.commit()
+    conn.close()
 
-    cursor.execute(
-        "UPDATE families SET address = ? WHERE family_id = ?",
-        (new_address, family_id)
-    )
-
+def update_family_phone(family_id,phone):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("""update families set phone = ? where family_id = ?""",(phone,family_id))
     conn.commit()
     conn.close()
